@@ -16,7 +16,10 @@ const REQUEST_LABEL: Record<RequestType, string> = {
   callback: 'Call back (measure)',
   fitter_referral: 'Fitter referral',
   flooring_guidance: 'Flooring guidance',
+  staff_chat: 'Talk to staff',
 };
+
+const REQUEST_PILL: Record<RequestType, string> = { callback: 'info', fitter_referral: 'violet', flooring_guidance: 'good', staff_chat: 'warn' };
 
 const STEP_LABEL: Record<string, string> = {
   MENU: 'Main menu',
@@ -34,6 +37,11 @@ const STEP_LABEL: Record<string, string> = {
   FAC_FITTER: 'Facilitation: fitter info',
   FAC_MESSAGE: 'Facilitation: message',
   FAC_PHONE: 'Facilitation: phone',
+  STAFF_NAME: 'Talk to staff: name',
+  STAFF_PHONE: 'Talk to staff: phone',
+  STAFF_TIME: 'Talk to staff: chat or call',
+  STAFF_TOPIC: 'Talk to staff: topic',
+  STAFF_TOPIC_OTHER: 'Talk to staff: typing topic',
 };
 
 
@@ -242,7 +250,7 @@ export default function ChatsDashboard({ apiBase, apiKey, websiteUrl }: Readonly
                 {data.requests.map((r) => (
                   <tr key={r.id} className={r.status === 'closed' ? 'dim' : ''}>
                     <td>
-                      <span className={`pill ${r.type === 'callback' ? 'info' : r.type === 'fitter_referral' ? 'violet' : 'good'}`}>{REQUEST_LABEL[r.type]}</span>
+                      <span className={`pill ${REQUEST_PILL[r.type] ?? 'good'}`}>{REQUEST_LABEL[r.type]}</span>
                     </td>
                     <td>{r.name}</td>
                     <td className="nowrap">{r.phone ? <a href={`tel:${r.phone}`}>{r.phone}</a> : '—'}</td>

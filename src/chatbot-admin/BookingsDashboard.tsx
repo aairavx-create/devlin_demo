@@ -313,6 +313,14 @@ export default function BookingsDashboard({ apiBase, apiKey }: Readonly<{ apiBas
                   </td>
                   <td>
                     <span className={`pill ${b.status === 'confirmed' ? (b.date < today ? '' : 'good') : ''}`}>{b.status === 'confirmed' ? (b.date < today ? 'completed' : 'confirmed') : 'cancelled'}</span>
+                    {b.whatsapp && (
+                      <div
+                        className={`small nowrap ${b.whatsapp.status === 'failed' ? 'wa-failed' : 'muted'}`}
+                        title={b.whatsapp.error ?? `Sent as ${b.whatsapp.via ?? "text"} message, ${new Date(b.whatsapp.at).toLocaleString()}`}
+                      >
+                        WhatsApp {b.whatsapp.event}: {b.whatsapp.status}
+                      </div>
+                    )}
                   </td>
                   <td className="nowrap">
                     {b.status === 'confirmed' && b.date >= today && (

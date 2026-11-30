@@ -1,6 +1,6 @@
 /** What GET /api/chatbot/admin returns. Must match meta-agent/chatbot/admin.ts. */
 export type Sender = 'customer' | 'bot' | 'staff';
-export type RequestType = 'callback' | 'fitter_referral' | 'flooring_guidance';
+export type RequestType = 'callback' | 'fitter_referral' | 'flooring_guidance' | 'staff_chat';
 export type RequestStatus = 'new' | 'contacted' | 'closed';
 
 export interface SlotCalendarData {
@@ -39,6 +39,7 @@ export interface AdminData {
     source: 'chat' | 'staff';
     status: 'confirmed' | 'cancelled';
     created_at: string;
+    whatsapp?: { event: 'confirmed' | 'rescheduled' | 'cancelled'; status: 'sent' | 'delivered' | 'read' | 'failed'; at: string; via?: 'text' | 'template'; error?: string };
   }[];
   requests: { id: string; type: RequestType; name: string; phone: string; message: string; best_time: string; status: RequestStatus; created_at: string }[];
   calendar: SlotCalendarData;

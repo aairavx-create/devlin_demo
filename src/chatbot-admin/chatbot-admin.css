@@ -147,3 +147,5 @@
 .ca .lm-toolbar { margin-bottom: 12px; }
 .ca .lm-toolbar .lm-search { margin-left: auto; }
 @media (max-width: 560px) { .ca-form .row { flex-direction: column; } }
+.ca .wa-failed { color: var(--bad); font-size: 12px; margin-top: 4px; }
+.ca td .small.muted { margin-top: 4px; }
