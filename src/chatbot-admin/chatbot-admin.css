@@ -44,6 +44,7 @@
 .ca .conv { box-shadow: inset 3px 0 0 transparent; }
 .ca .conv.active { background: var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); }
 .ca .conv-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.ca .conv-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .ca .conv-snippet { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ca .conv-time { color: var(--muted); font-size: 11.5px; }
 .ca .thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }

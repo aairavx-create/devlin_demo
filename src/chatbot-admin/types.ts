@@ -22,6 +22,7 @@ export interface AdminData {
     state: string;
     bot_paused: boolean;
     needs_staff: boolean;
+    channel?: 'web' | 'whatsapp';
     last_activity: string;
     messages: { id: string; sender: Sender; text: string; created_at: string }[];
   }[];
@@ -39,8 +40,17 @@ export interface AdminData {
     source: 'chat' | 'staff';
     status: 'confirmed' | 'cancelled';
     created_at: string;
-    whatsapp?: { event: 'confirmed' | 'rescheduled' | 'cancelled'; status: 'sent' | 'delivered' | 'read' | 'failed'; at: string; via?: 'text' | 'template'; error?: string };
+    whatsapp?: WhatsAppStatus;
   }[];
-  requests: { id: string; type: RequestType; name: string; phone: string; message: string; best_time: string; status: RequestStatus; created_at: string }[];
+  requests: { id: string; type: RequestType; name: string; phone: string; message: string; best_time: string; status: RequestStatus; created_at: string; whatsapp?: WhatsAppStatus }[];
   calendar: SlotCalendarData;
+}
+
+/** Last WhatsApp message for a booking or a scheduled call. */
+export interface WhatsAppStatus {
+  event: 'confirmed' | 'rescheduled' | 'cancelled' | 'call_scheduled';
+  status: 'sent' | 'delivered' | 'read' | 'failed';
+  at: string;
+  via?: 'text' | 'template';
+  error?: string;
 }

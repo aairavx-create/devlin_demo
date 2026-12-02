@@ -56,7 +56,9 @@ export default function ChatsDashboard({ apiBase, apiKey, websiteUrl }: Readonly
   const threadRef = useRef<HTMLDivElement>(null);
 
   async function act(action: string, extra: Record<string, unknown> = {}) {
-    setError(await run(action, extra));
+    const err = await run(action, extra);
+    setError(err);
+    return err;
   }
 
   const conv = useMemo(() => {
@@ -74,7 +76,8 @@ export default function ChatsDashboard({ apiBase, apiKey, websiteUrl }: Readonly
     if (!conv || !reply.trim()) return;
     const text = reply;
     setReply('');
-    await act('reply', { id: conv.id, text });
+    // WhatsApp replies can be refused (e.g. outside the 24-hour window): keep the text to try again.
+    if (await act('reply', { id: conv.id, text })) setReply(text);
   }
 
   if (!data) {
@@ -152,7 +155,10 @@ export default function ChatsDashboard({ apiBase, apiKey, websiteUrl }: Readonly
                   <li key={c.id}>
                     <button type="button" className={`conv${conv?.id === c.id ? ' active' : ''}`} onClick={() => setSelected(c.id)}>
                       <div className="conv-top">
-                        <strong>{c.name}</strong>
+                        <span className="conv-name">
+                          <strong>{c.name}</strong>
+                          {c.channel === 'whatsapp' && <span className="pill good">WhatsApp</span>}
+                        </span>
                         {c.needs_staff ? (
                           <span className="pill warn">Needs reply</span>
                         ) : c.bot_paused ? (
@@ -182,6 +188,7 @@ export default function ChatsDashboard({ apiBase, apiKey, websiteUrl }: Readonly
                     <div>
                       <div className="th-name">{conv.name}</div>
                       <div className="muted small">
+                        {conv.channel === 'whatsapp' ? 'WhatsApp · ' : ''}
                         {conv.phone || 'No phone yet'}
                         {conv.address ? ` · ${conv.address}` : ''} · {STEP_LABEL[conv.state] ?? conv.state}
                       </div>
@@ -255,7 +262,17 @@ export default function ChatsDashboard({ apiBase, apiKey, websiteUrl }: Readonly
                     <td>{r.name}</td>
                     <td className="nowrap">{r.phone ? <a href={`tel:${r.phone}`}>{r.phone}</a> : '—'}</td>
                     <td className="msg-cell">{r.message || '—'}</td>
-                    <td>{r.best_time || '—'}</td>
+                    <td>
+                      {r.best_time || '—'}
+                      {r.whatsapp && (
+                        <div
+                          className={`small nowrap ${r.whatsapp.status === 'failed' ? 'wa-failed' : 'muted'}`}
+                          title={r.whatsapp.error ?? `Sent as ${r.whatsapp.via ?? 'text'} message, ${new Date(r.whatsapp.at).toLocaleString()}`}
+                        >
+                          WhatsApp: {r.whatsapp.status}
+                        </div>
+                      )}
+                    </td>
                     <td>
                       <select
                         className={`status-select ${r.status}`}
