@@ -204,6 +204,9 @@ export default function HomePage() {
 
   useEffect(() => {
     document.title = `${BRAND.fullName} | Carpets, Vinyl & Flooring`;
+    // "/?book=measure" (e.g. "Book a new visit" on the visit page) opens the measuring chat.
+    // The chat widget is a child, so its listener is already registered when this runs.
+    if (new URLSearchParams(window.location.search).get('book') === 'measure') openChat('measure');
   }, []);
 
   return (

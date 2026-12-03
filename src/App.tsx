@@ -7,6 +7,7 @@ import PagesPage from './pages/PagesPage';
 import ChatsPage from './pages/ChatsPage';
 import BookingsPage from './pages/BookingsPage';
 import HomePage from './home/HomePage';
+import VisitPage from './visit/VisitPage';
 import { DASHBOARD_LINKS } from './navLinks';
 
 function Sidebar() {
@@ -70,6 +71,7 @@ export default function App() {
     <Routes>
       {/* Public website (no sidebar) with the chat widget */}
       <Route path="/" element={<HomePage />} />
+      <Route path="/visit/:token" element={<VisitPage />} />
       {/* Staff dashboard */}
       <Route element={<DashboardLayout />}>
         <Route path="/leads" element={<LeadsPage />} />
