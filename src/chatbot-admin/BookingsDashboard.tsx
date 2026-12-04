@@ -13,6 +13,23 @@ import './chatbot-admin.css';
 type Booking = AdminData['bookings'][number];
 type View = 'upcoming' | 'today' | 'past' | 'cancelled' | 'all';
 
+/** A confirmed booking made within this many hours is flagged "New" (cancelled ones need no attention). */
+const NEW_HOURS = 24;
+const isNew = (b: Booking, now: number) => b.status === 'confirmed' && now - Date.parse(b.created_at) < NEW_HOURS * 3_600_000;
+/** "Booked 2h ago", "Booked yesterday, 16:05", "Booked 28 Nov, 09:12". */
+function bookedAgo(iso: string, now: number): string {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return '';
+  const min = Math.max(0, Math.round((now - t) / 60_000));
+  if (min < 1) return 'Booked just now';
+  if (min < 60) return `Booked ${min} min ago`;
+  if (min < 24 * 60) return `Booked ${Math.floor(min / 60)}h ago`;
+  const d = new Date(t);
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const yesterday = new Date(now - 86_400_000).toDateString() === d.toDateString();
+  return `Booked ${yesterday ? 'yesterday' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${time}`;
+}
+
 const pad = (n: number) => String(n).padStart(2, '0');
 const todayLocal = () => {
   const d = new Date();
@@ -192,6 +209,7 @@ export default function BookingsDashboard({ apiBase, apiKey }: Readonly<{ apiBas
     cancelled: data.bookings.filter((b) => b.status === 'cancelled').length,
     all: data.bookings.length,
   };
+  const now = Date.now(); // the data refreshes every few seconds, so "New" and "Booked …" stay current
   const q = search.trim().toLowerCase();
   const rows = data.bookings
     .filter((b) => {
@@ -202,7 +220,15 @@ export default function BookingsDashboard({ apiBase, apiKey }: Readonly<{ apiBas
       return true;
     })
     .filter((b) => !q || [b.id, b.name, b.phone, b.address].join(' ').toLowerCase().includes(q))
-    .sort((a, b) => (view === 'past' ? b.sortKey.localeCompare(a.sortKey) : a.sortKey.localeCompare(b.sortKey)));
+    .sort((a, b) => {
+      // Every view: new bookings first, most recently booked at the top.
+      const na = isNew(a, now), nb = isNew(b, now);
+      if (na !== nb) return na ? -1 : 1;
+      if (na) return b.created_at.localeCompare(a.created_at);
+      // The rest: All by booking time (newest first), Past by latest visit, others by soonest visit.
+      if (view === 'all') return b.created_at.localeCompare(a.created_at);
+      return view === 'past' ? b.sortKey.localeCompare(a.sortKey) : a.sortKey.localeCompare(b.sortKey);
+    });
 
   async function cancel(b: Booking) {
     if (!confirm(`Cancel booking ${b.id} for ${b.name}? The slot becomes free again.`)) return;
@@ -263,8 +289,7 @@ export default function BookingsDashboard({ apiBase, apiKey }: Readonly<{ apiBas
           <div className="lm-tabs" role="tablist" aria-label="Bookings view">
             {views.map(([id, label]) => (
               <button key={id} role="tab" aria-selected={view === id} className={view === id ? 'active' : ''} onClick={() => setView(id)}>
-                {label} ({counts[id]})
-              </button>
+                {label} ({counts[id]})              </button>
             ))}
           </div>
           <input className="lm-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search ref, name, phone, address" aria-label="Search bookings" />
@@ -295,9 +320,17 @@ export default function BookingsDashboard({ apiBase, apiKey }: Readonly<{ apiBas
                 </tr>
               )}
               {rows.map((b) => (
-                <tr key={b.id} className={b.status === 'cancelled' ? 'dim' : ''}>
+                <tr key={b.id} className={[b.status === 'cancelled' ? 'dim' : '', isNew(b, now) ? 'is-new' : ''].join(' ').trim()}>
                   <td className="nowrap">
                     <strong>{b.id}</strong>
+                    {isNew(b, now) && (
+                      <span className="pill new" style={{ marginLeft: 6 }} title={`Booked in the last ${NEW_HOURS} hours`}>
+                        New
+                      </span>
+                    )}
+                    <div className="muted small" title={new Date(b.created_at).toLocaleString('en-GB')}>
+                      {bookedAgo(b.created_at, now)}
+                    </div>
                   </td>
                   <td className="nowrap">
                     {b.when}

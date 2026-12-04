@@ -19,6 +19,9 @@
 .ca .pill.warn { background: var(--tape); color: var(--tape-ink); border-color: transparent; }
 .ca .pill.info { background: var(--ca-accent-soft); color: var(--ca-accent); border-color: transparent; }
 .ca .pill.good { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+/* Booked in the last 24 hours (Bookings & slots) */
+.ca .pill.new { background: var(--primary); color: var(--primary-ink); border-color: transparent; text-transform: none; }
+.ca tr.is-new > td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .ca .pill.violet { background: var(--ca-violet-soft); color: var(--ca-violet); border-color: transparent; }
 
 .ca .kpi.warn strong { color: var(--warn); }
