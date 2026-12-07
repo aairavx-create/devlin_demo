@@ -154,7 +154,7 @@ export default function VisitPage() {
             {done && (
               <div className={`vp-banner ${done.kind === 'moved' ? 'vp-banner-ok' : 'vp-banner-cancel'}`} role="status">
                 <strong>{done.kind === 'moved' ? 'Visit moved' : 'Visit cancelled'}</strong>
-                <span>{done.text} We&apos;ve sent the details to you on WhatsApp.</span>
+                <span>{done.text} You&apos;ll get the details on WhatsApp in a moment.</span>
               </div>
             )}
 
