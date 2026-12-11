@@ -4,6 +4,7 @@ export const DASHBOARD_LINKS = [
   { to: '/bookings', label: 'Bookings & slots', icon: '▤' },
   // { to: '/content', label: 'Posts & Reels', icon: '▦' },
   // { to: '/ads', label: 'Ads', icon: '◎' },
+  { to: '/comments', label: 'Facebook comments', icon: '❝' },
   { to: '/leads', label: 'Leads', icon: '☰' },
   { to: '/pages', label: 'Linked pages', icon: '⚑' },
 ];

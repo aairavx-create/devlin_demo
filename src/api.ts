@@ -52,6 +52,9 @@ export type Page = {
   hasToken: boolean;
   active: boolean;
   leadgenSubscribed: boolean;
+  feedSubscribed?: boolean;
+  /** Removed from Devlin by staff (kept for lead history). */
+  excluded?: boolean;
   leadsSyncedAt?: string;
   lastSyncedAt?: string;
 };
@@ -132,4 +135,37 @@ export type Ad = {
   adset?: { id: string; name: string };
   creative: { id?: string; title?: string; body?: string; thumbnailUrl?: string };
   insights: { impressions: number; reach: number; clicks: number; spend: number; ctr: number | null; cpc: number | null; cpm: number | null; leads: number };
+};
+
+// ---------- Facebook comment bot ----------
+export type FbComment = {
+  commentId: string;
+  pageId: string;
+  postId: string;
+  parentId?: string | null;
+  fromId?: string | null;
+  fromName?: string | null;
+  message?: string | null;
+  createdTime?: string | null;
+  intent?: 'appreciation' | 'faq' | 'question' | 'complaint' | 'spam' | 'other' | null;
+  faqId?: number | null;
+  confidence?: number | null;
+  status: string;
+  replyText?: string | null;
+  replyId?: string | null;
+  error?: string | null;
+  attempts: number;
+  receivedAt: string;
+  repliedAt?: string | null;
+};
+
+export type CommentFaq = { id: number; question: string; keywords: string[]; answer: string; autoReply: boolean; active: boolean; updatedAt: string };
+
+export type BotSettings = {
+  pageId: string;
+  name?: string | null;
+  mode: 'off' | 'shadow' | 'suggest' | 'auto';
+  maxPerHour: number;
+  holdingReply: boolean;
+  hideSpam: boolean;
 };

@@ -1,0 +1,10 @@
+/* Legal pages (src/legal/LegalPages.tsx), on top of the website's hp- tokens and the visit page's vp- layout. */
+.lg-wrap { max-width: 760px; }
+.lg main h2 { font-size: 20px; margin: 30px 0 8px; }
+.lg main h3 { font-size: 16px; margin: 18px 0 4px; }
+.lg main p, .lg main li { line-height: 1.6; }
+.lg main p { margin: 0 0 12px; }
+.lg main ul, .lg main ol { margin: 0 0 14px; padding-left: 22px; }
+.lg main li + li { margin-top: 4px; }
+.lg main a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lg-foot { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 40px; padding-top: 16px; border-top: 2px solid var(--hp-ink); font-weight: 600; }

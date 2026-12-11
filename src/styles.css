@@ -284,3 +284,24 @@ td.reach .btn { height: 28px; padding: 0 10px; font-size: 13px; font-weight: 500
 @media (max-width: 900px) {
   .lm-toolbar .lm-search { margin-left: 0; width: 100%; }
 }
+
+/* Facebook comments (pages/CommentsPage.tsx) */
+.cm-table td { font-size: 13.5px; }
+.cm-text { max-width: 360px; }
+.cm-text strong { display: block; margin-bottom: 2px; }
+.cm-intent { margin-top: 4px; text-transform: capitalize; }
+.cm-mode-hint { margin-top: 4px; }
+.cm-reply { min-width: 300px; }
+.cm-reply .btn-row { margin-top: 6px; }
+.cm-sent { padding: 6px 10px; border-left: 3px solid var(--primary); background: var(--bg); margin-bottom: 4px; }
+.cm-reply textarea, .cm-faq textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); resize: vertical; }
+.cm-faqs { display: flex; flex-direction: column; gap: 12px; }
+.cm-faqs h3 { margin: 12px 0 0; }
+.cm-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.cm-faq-grid input { width: 100%; }
+.cm-wide { grid-column: 1 / -1; }
+.cm-faq-foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 10px; }
+.cm-faq-foot .btn-row { margin-left: auto; }
+.cm-off { opacity: 0.65; }
+.cm-num { width: 90px; height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; font: inherit; }
+@media (max-width: 720px) { .cm-faq-grid { grid-template-columns: 1fr; } }

@@ -35,7 +35,7 @@ export function Spinner({ label = 'Loading…' }: { label?: string }) {
 
 export function PageSelect({ value, onChange, allowAll = true, pages: given }: { value: string; onChange: (v: string) => void; allowAll?: boolean; pages?: Page[] }) {
   const { pages } = useApp();
-  const list = (given ?? pages).filter((p) => p.active && p.hasToken);
+  const list = (given ?? pages).filter((p) => p.active && p.hasToken && !p.excluded);
   return (
     <label className="field">
       <span>Page</span>

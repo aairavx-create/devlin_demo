@@ -405,8 +405,9 @@ export default function HomePage() {
         <div className="hp-wrap hp-legal">
           <span>© {new Date().getFullYear()} Devlin Wholesale</span>
           <span>
-            <a href="#top">Privacy policy</a>
-            <a href="#top">Cookie policy</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/privacy#cookies">Cookie policy</a>
+            <a href="/data-deletion">Delete your data</a>
           </span>
         </div>
       </footer>

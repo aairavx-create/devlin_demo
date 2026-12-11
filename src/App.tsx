@@ -6,8 +6,10 @@ import AdsPage from './pages/AdsPage';
 import PagesPage from './pages/PagesPage';
 import ChatsPage from './pages/ChatsPage';
 import BookingsPage from './pages/BookingsPage';
+import CommentsPage from './pages/CommentsPage';
 import HomePage from './home/HomePage';
 import VisitPage from './visit/VisitPage';
+import { DataDeletionPage, PrivacyPage } from './legal/LegalPages';
 import { DASHBOARD_LINKS } from './navLinks';
 
 function Sidebar() {
@@ -72,11 +74,14 @@ export default function App() {
       {/* Public website (no sidebar) with the chat widget */}
       <Route path="/" element={<HomePage />} />
       <Route path="/visit/:token" element={<VisitPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/data-deletion" element={<DataDeletionPage />} />
       {/* Staff dashboard */}
       <Route element={<DashboardLayout />}>
         <Route path="/leads" element={<LeadsPage />} />
         <Route path="/chats" element={<ChatsPage />} />
         <Route path="/bookings" element={<BookingsPage />} />
+        <Route path="/comments" element={<CommentsPage />} />
         <Route path="/pages" element={<PagesPage />} />
         <Route path="/content" element={<ContentPage />} />
         <Route path="/ads" element={<AdsPage />} />

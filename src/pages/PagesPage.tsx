@@ -141,6 +141,28 @@ function PagesTable({ onMessage }: { onMessage: Notify }) {
     }
   }
 
+  async function setExcluded(p: Page, excluded: boolean) {
+    if (
+      excluded &&
+      !confirm(
+        `Remove "${p.name}" from Devlin?
+
+Its leads, posts and comments stop syncing, Facebook stops sending its webhooks, and the comment bot ignores it. Past leads are kept. You can restore it here later.`,
+      )
+    )
+      return;
+    setBusy(p.pageId);
+    try {
+      const r = await api<{ warnings: string[] }>(`/api/pages/${p.pageId}/exclude`, { method: 'POST', body: JSON.stringify({ excluded }) });
+      onMessage('success', `${p.name} ${excluded ? 'removed from' : 'restored to'} Devlin.${r.warnings.length ? ' ' + r.warnings.join(' ') : ''}`);
+      await reload();
+    } catch (e: any) {
+      onMessage('error', e.message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <div className="table-wrap">
       <table className="table">
@@ -152,11 +174,12 @@ function PagesTable({ onMessage }: { onMessage: Notify }) {
             <th className="num">Followers</th>
             <th>Token</th>
             <th>Lead webhook</th>
+            <th />
           </tr>
         </thead>
         <tbody>
           {pages.map((p) => (
-            <tr key={p.pageId} className={p.active ? '' : 'inactive'}>
+            <tr key={p.pageId} className={p.active && !p.excluded ? '' : 'inactive'}>
               <td>
                 <div className="ad-cell">
                   {p.pictureUrl ? <img src={p.pictureUrl} alt="" /> : <div className="ad-thumb-empty" />}
@@ -173,16 +196,30 @@ function PagesTable({ onMessage }: { onMessage: Notify }) {
               <td>
                 <span className={`pill pill-${p.relationship}`}>{REL_LABEL[p.relationship]}</span>
                 {!p.active && <span className="pill pill-bad">no longer visible</span>}
+                {p.excluded && <span className="pill pill-bad">removed from Devlin</span>}
               </td>
               <td>{p.instagram?.username ? `@${p.instagram.username}` : <span className="muted">Not linked</span>}</td>
               <td className="num">{fmtNum(p.fanCount)}</td>
               <td>{p.hasToken ? <span className="pill pill-good">stored</span> : <span className="pill pill-warn">missing</span>}</td>
               <td>
-                {p.leadgenSubscribed ? (
+                {p.excluded ? (
+                  <span className="muted">–</span>
+                ) : p.leadgenSubscribed ? (
                   <span className="pill pill-good">subscribed</span>
                 ) : (
                   <button className="btn btn-sm" disabled={!p.hasToken || busy === p.pageId} onClick={() => subscribe(p)}>
                     {busy === p.pageId ? '…' : 'Subscribe'}
+                  </button>
+                )}
+              </td>
+              <td>
+                {p.excluded ? (
+                  <button className="btn btn-sm" disabled={busy === p.pageId} onClick={() => void setExcluded(p, false)}>
+                    Restore
+                  </button>
+                ) : (
+                  <button className="btn btn-sm btn-danger" disabled={busy === p.pageId} onClick={() => void setExcluded(p, true)}>
+                    Remove
                   </button>
                 )}
               </td>
